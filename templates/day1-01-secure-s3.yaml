@@ -1,0 +1,44 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+
+Description: Day 1 - Secure S3 Bucket Automation
+
+Resources:
+
+  SecureS3Bucket:
+    Type: AWS::S3::Bucket
+
+    Properties:
+
+      BucketName: !Sub '${AWS::AccountId}-${AWS::Region}-${AWS::StackName}-assets'
+
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+      VersioningConfiguration:
+        Status: Enabled
+
+      Tags:
+        - Key: Project
+          Value: CloudFormation-Portfolio
+
+        - Key: Environment
+          Value: Learning
+
+Outputs:
+
+  BucketName:
+    Description: S3 bucket name
+    Value: !Ref SecureS3Bucket
+
+  BucketArn:
+    Description: S3 bucket ARN
+    Value: !GetAtt SecureS3Bucket.Arn
